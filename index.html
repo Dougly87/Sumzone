@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Sumzone – Free Online Play in Your Browser</title>
+<title>Sumzone</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
@@ -92,10 +92,12 @@ dialog::backdrop{background:rgba(4,6,12,.78);backdrop-filter:blur(6px)}
 <script>
 var CUBE='<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-.12em"><path d="M12 2l9 5v10l-9 5-9-5V7zM12 12l9-5M12 12L3 7M12 12v10"/></svg>';
 var CATS={
- driving:{label:"Driving",icon:"🚗",items:["Kart","Hill"]},
+ driving:{label:"Driving",icon:"🚗",items:["Kart","Hill","Drift","Poly"]},
  sports:{label:"Sports",icon:"⚽",items:["Liquid"]},
  arcade:{label:"Arcade",icon:CUBE,items:["Geometry"]},
- casual:{label:"Casual",icon:"🔵",items:["Circle"]}
+ casual:{label:"Casual",icon:"🔵",items:["Circle"]},
+ running:{label:"Running",icon:"🏃",items:["Speed"]},
+ flash:{label:"Flash",icon:"🐧",items:["Learn"]}
 };
 var ALL=[],BY={};
 Object.keys(CATS).forEach(function(k){CATS[k].items.forEach(function(n,i){
@@ -138,7 +140,7 @@ function render(){
  if(view=="home"||!(CATS[view]||view=="recent"||view=="favs")){
   var hot=ALL.filter(function(g){return g.hot}),nw=ALL.filter(function(g){return g.isNew});
   h='<h1>Jump in. Play now.</h1><p class="sub">No downloads. No sign-up. Just pick a tile.</p>'+
-   rowOf("Hot this week",hot)+(nw.length?rowOf("New",nw):"");
+   (nw.length?rowOf("New",nw):"");
   Object.keys(CATS).forEach(function(k){h+=rowOf(CATS[k].label,ALL.filter(function(g){return g.cat==k}),"#"+k)});
  }else if(view=="recent"){
   var r=byIds(recent);
@@ -166,7 +168,7 @@ function openGame(id){
  if(dlg.showModal)dlg.showModal();else dlg.setAttribute("open","");
 }
 var GAME_URLS={"kart":"https://script.google.com/macros/s/AKfycbxb8isaXXwqY7h3OqafbfonnaOEmyfyK8ZQoMvgT-HGwUSfpJoK5Aim1Ca3fvKvEqxj/exec"};
-var GAME_FILES={"hill":"hill.html","liquid":"liquid.html","geometry":"geometry.html","circle":"circle.html"};
+var GAME_FILES={"hill":"hill.html","liquid":"liquid.html","geometry":"geometry.html","circle":"circle.html","drift":"drift.html","poly":"poly.html","speed":"speed.html","learn":"learn.html"};
 var gameWins={};
 function playFull(){
  var id=cur.id,GAME_URL=GAME_URLS[id]&&new URL(GAME_URLS[id],location.href).href,file=GAME_FILES[id]&&new URL(GAME_FILES[id],location.href).href,gameWin=gameWins[id];
