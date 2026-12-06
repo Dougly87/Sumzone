@@ -96,7 +96,11 @@ var CATS={
  sports:{label:"Sports",icon:"⚽",items:["Liquid"]},
  arcade:{label:"Arcade",icon:CUBE,items:["Geometry"]},
  casual:{label:"Casual",icon:"🔵",items:["Circle"]},
- physics:{label:"Physics",icon:"🌉",items:["Stress"]}
+ physics:{label:"Physics",icon:"🌉",items:["Stress"]},
+ pool:{label:"Pool",icon:"🎱",items:["8 Ball"]},
+ birds:{label:"Birds",icon:"🐦",items:["Angry Birds"]},
+ horror:{label:"Horror",icon:"🚪",items:["Backrooms"]},
+ biking:{label:"Biking",icon:"🚲",items:["Bike"]}
 };
 var ALL=[],BY={};
 Object.keys(CATS).forEach(function(k){CATS[k].items.forEach(function(n,i){
@@ -167,7 +171,7 @@ function openGame(id){
  if(dlg.showModal)dlg.showModal();else dlg.setAttribute("open","");
 }
 var GAME_URLS={"kart":"https://script.google.com/macros/s/AKfycbxb8isaXXwqY7h3OqafbfonnaOEmyfyK8ZQoMvgT-HGwUSfpJoK5Aim1Ca3fvKvEqxj/exec"};
-var GAME_FILES={"hill":"hill.html","liquid":"liquid.html","geometry":"geometry.html","circle":"circle.html","drift":"drift.html","poly":"poly.html","stress":"stress.html"};
+var GAME_FILES={"hill":"hill.html","liquid":"liquid.html","geometry":"geometry.html","circle":"circle.html","drift":"drift.html","poly":"poly.html","stress":"stress.html","8-ball":"8ball.html","angry-birds":"angrybirds.html","backrooms":"backrooms.html","bike":"bike.html"};
 var gameWins={};
 function playFull(){
  var id=cur.id,GAME_URL=GAME_URLS[id]&&new URL(GAME_URLS[id],location.href).href,file=GAME_FILES[id]&&new URL(GAME_FILES[id],location.href).href,gameWin=gameWins[id];

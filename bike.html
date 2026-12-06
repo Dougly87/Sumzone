@@ -1,0 +1,509 @@
+<!-- ==================================================================
+  BIKE GAME FILE (bike.html)
+
+  PASTE YOUR BIKE GAME CODE BELOW THIS BOX.
+  Paste the whole game code, the part that goes inside the template
+  tag in your button code. Leave this box where it is.
+  Save the file with the exact name bike.html and upload it to GitHub
+  in the same place as index.html.
+================================================================== -->
+<html lang="en-us" class=" pleaserotate-hiding"><!-- The game's web page: the live site's page (the Unity WebGL template, Assets/WebGLTemplates/KartBrosTemplate/
+     index.html at v1.19) around the port's own boot (page.js). Ported: the head (title, description, Open Graph,
+     Twitter card, canonical, favicon, the JSON-LD), the page layout (the viewport-high game box, the info section that
+     scrolls below it, the social links), the loading screen, the ad containers and their CSS, the scroll and focus
+     helpers, the PWA cleanup and pleaserotate. Not ported: the Unity loader and its warning banner, the bake-core
+     hooks, AdinPlay and MS Start (the ad layer is Setupad only: web/host/ads.js), the MS Start web app manifest (the
+     recordsession.php CCU ping is in web/host/analytics.js). docs/WEBPAGE.md has the table. --><head><script type="text/javascript" async="" src="https://script.4dex.io/a/latest/adagio.js" id="adagiojs-205dc1957e33678" data-pid="1053"></script><style></style><base href="/v/0482918402cf/">
+  <meta charset="utf-8">
+  <title>BIKE BROS! - Free Online .io Bike Racing Game</title>
+  <!-- The deploy's compressed data copies (web/tools/bundle_compress.js replaces the token: `{"gz":true,"br":true}`);
+       null on a local tree. page.js reads it when the URL has no ?gz= / ?br=. -->
+  <script>window.__bbBundle = {"gz":true,"br":true,"v":"0482918402cf","store":"/d/"};</script>
+  <!-- The game's config (asset paths, keys, the save database, GA4, ads, relays, hosts): first, every host script reads it. -->
+  <script src="game_config.js"></script>
+  <!-- Cache busting (base/web/host/ver.js): the deploy stamps __bbBundle.v / .store; page.js, worker.js and audio.js read it. No stamp: no change. -->
+  <script src="ver.js"></script>
+  <!-- The relays (Unity's table, the mirror rewrite, the server selection; docs/NET.md "Server selection"): before env.js,
+       whose mirror rule reads their ProxyNetwork law. -->
+  <script src="relays.js"></script>
+  <script src="env.js"></script>
+  <!-- Analytics (docs/ANALYTICS.md): gtag on the live site, an in-memory sink on staging and local pages. Before the ads,
+       whose events it receives. -->
+  <script src="analytics.js"></script><script async="" src="https://www.googletagmanager.com/gtag/js?id=G-L66V87E4M0"></script>
+  <!-- The proxy redirector (WebGLProxyRedirector: a re-hosted copy sends a Chromebook to a bike.<zone> mirror; docs/NET.md
+       "Proxy mirrors"). -->
+  <script src="proxy.js"></script>
+  <!-- The ad layer (docs/ADS.md) loads in <head>: Setupad needs its GPT slots defined before its async script runs. -->
+  <script src="ads.js"></script><script src="https://securepubads.g.doubleclick.net/tag/js/gpt.js" async="" fetchpriority="high"></script><script src="https://stpd.cloud/saas/11166" async="" fetchpriority="high"></script>
+
+  <link rel="shortcut icon" type="image/png" sizes="16x16" href="TemplateData/favicon-16x16.png">
+  <link rel="canonical" href="https://bikebros.io/">
+  <meta name="description" content="Bike Bros is a free downhill MTB racing game packed with wild chaos! Whether you’re carving berms or sending big tricks Bike Bros delivers non-stop thrills on every run.">
+
+  <meta property="og:title" content="Bike Bros!">
+  <meta property="og:description" content="Bike Bros is a free downhill MTB racing game packed with wild chaos! Whether you’re carving berms or sending big tricks Bike Bros delivers non-stop thrills on every run.">
+  <meta property="og:image" content="https://bikebros.io/TemplateData/bikebros_embed.jpg">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bikebros.io">
+
+  <!-- Twitter Card meta tags -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@BlueWizardGames">
+  <meta name="twitter:creator" content="@BlueWizardGames">
+  <meta name="twitter:title" content="Bike Bros!">
+  <meta name="twitter:description" content="Bike Bros is a free downhill MTB racing game packed with wild chaos! Whether you’re carving berms or sending big tricks Bike Bros delivers non-stop thrills on every run.">
+  <meta name="twitter:image" content="https://bikebros.io/TemplateData/bikebros_embed.jpg">
+
+  <!-- viewport-fit=cover: the page owns the whole screen on notched iPhones and keeps the stage inside the safe area
+       itself (#stage below); env() is 0 everywhere else (docs/SAFARI.md). -->
+  <meta id="viewport" name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "Bike Bros!",
+  "url": "https://bikebros.io",
+  "image": "https://bikebros.io/TemplateData/bikebros.jpg",
+  "description": "Bike Bros is a free downhill MTB racing game packed with wild chaos! Whether you’re carving berms or sending big tricks Bike Bros delivers non-stop thrills on every run.",
+  "gamePlatform": "PC",
+  "applicationCategory": "Game",
+  "applicationSubCategory": "Racing",
+  "operatingSystem": "ChromeOS, Windows, MACOS, Linux",
+  "author": {
+    "@type": "Organization",
+    "name": "Blue Wizard Digital"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Blue Wizard Digital"
+  },
+  "playMode": "MultiPlayer"
+}
+</script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why isn't the game loading?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Check your internet connection first and make sure our site isn't being blocked by your network. Ad blockers and browser extensions can also cause loading issues so try disabling them and refreshing the page."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I play?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use your arrow keys (or WASD) to steer and pull off tricks in the air. Hold Down to wheelie and charge up, tap Space to boost, and hold Shift to brake. Race to the bottom first (or land the biggest trick combos in Trick Mode!) to come out on top."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I play with friends?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes! Bike Bros supports local multiplayer for up to 6 racers total (you and up to 5 friends), so you can go head-to-head on the same track."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which browser should I use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Chrome is the only browser we guarantee will run Bike Bros perfectly. Firefox and Safari have both been tested and generally work fine too, though they aren't officially guaranteed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are there more Bros games?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Definitely. Check out the rest of the Bros lineup: Football Bros, Baseball Bros and Basket Bros!"
+      }
+    }
+  ]
+}
+</script>
+
+  <style>
+    /* The template's page CSS (its <style> block with the TemplateData/style.css rules it relied on folded in). */
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      background: #000000;
+      color: #000;
+      font-family: Arial, sans-serif;
+    }
+
+    /* hide page scrollbar */
+    html { scrollbar-width: none; } /* Firefox */
+    body { -ms-overflow-style: none; } /* IE and Edge */
+    body::-webkit-scrollbar, body::-webkit-scrollbar-button { display: none; } /* Chrome */
+
+    /* The game box: the viewport's height; the info section scrolls below it. */
+    .game-section {
+      width: 100%;
+      background: #000;
+      position: relative;
+    }
+
+    html,
+    body,
+    .game-section {
+      height: 100vh;      /* Fallback for old browsers */
+      height: 100dvh;     /* Modern fix for mobile bars */
+      overscroll-behavior: none;
+    }
+
+    /* The stage (the game canvas's box) fills the game box, clear of the notch and the home indicator (iOS,
+       viewport-fit=cover; env() is 0 elsewhere, so the stage IS the game box and the ad geometry below holds). No
+       touch gestures (pan, pinch, double-tap zoom), selection, callout or tap flash over the game. */
+    #stage {
+      position: absolute;
+      top: env(safe-area-inset-top, 0px); right: env(safe-area-inset-right, 0px);
+      bottom: env(safe-area-inset-bottom, 0px); left: env(safe-area-inset-left, 0px);
+      touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
+    }
+    #stage canvas { width: 100%; height: 100%; display: block; touch-action: none; outline: none; }
+    /* The debug readout (page.js setStatus): off in the menu flow unless ?debug=1. */
+    #status { position: fixed; left: 8px; top: 8px; padding: 2px 6px; background: rgba(0,0,0,.6); color: #ddd; font: 14px monospace; z-index: 20; }
+
+    /* Loading screen (the template's #unity-loading-bar): over the game box until the game's first frame. */
+    #loading-bar {
+      background: #000;
+      position: absolute;
+      left: 50%;
+      top: 60%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      z-index: 15;
+    }
+
+    /* Spinning wheel animation */
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .spinning-wheel {
+      display: inline-block;
+      transform-origin: center;
+      animation: spin 1s linear infinite;
+    }
+
+    /* Info section */
+    .info-section {
+      width: 100%;
+      height: 100%;
+      background: #000;
+      position: relative;
+      padding: 20px 0;
+    }
+
+    /* Container for game info */
+    .container {
+      width: calc(100% - 420px);
+      margin: 20px auto;
+      padding: 20px;
+      background: white;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      border-radius: 10px;
+    }
+
+    /* Content styling */
+    p {
+      font-size: 1.2rem;
+      line-height: 1.6;
+    }
+
+    h1 {
+      color: #d32f2f;
+      text-align: center;
+    }
+
+    h2 {
+      color: #1976d2;
+    }
+
+    .changelog {
+      background: #e3f2fd;
+      padding: 10px;
+      border-left: 5px solid #1976d2;
+    }
+
+    .faq {
+      margin-top: 20px;
+    }
+
+    .faq-item {
+      margin-bottom: 15px;
+    }
+
+    .faq-item h3 {
+      margin: 0;
+      color: #d32f2f;
+    }
+
+    .social {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    /* Social links */
+    .social-links {
+      margin-top: 40px;
+      text-align: center;
+    }
+
+    .social-links a {
+      margin: 0 10px;
+      display: inline-block;
+    }
+
+    .social-links img {
+      width: 30px;
+      height: 30px;
+    }
+
+    a {
+      color: hotpink;
+    }
+
+    /* Ads (docs/ADS.md): the template's ad CSS. #adContainerMainMenu, #adContainerTop and #adContainerBottom sit
+       `position: absolute` in the game box (they scroll away with it, as on the live page); the pillars and the video
+       overlay are fixed to the viewport. The bottom geometry MUST match bb_web::ads::bottom_banner_inset
+       (AdSlotGeometry: #adContainerBottom 1 px up from the game box's bottom, 970x250 centred).
+
+       An ad slot is clickable only where an ad actually rendered. The slot box itself stays transparent to the
+       pointer, so a no-fill (or an ad that has not arrived yet) leaves an invisible rectangle the player clicks
+       straight through to the game canvas instead of an input dead-zone over the menu. pointer-events is inherited,
+       so re-enabling it on the injected child is enough to cover the whole ad subtree. Every container is
+       click-through as well. The worker's mask shows and hides the containers (display). */
+    .ad-slot { pointer-events: none; }
+    .ad-slot > * { pointer-events: auto; }
+    #adContainerMainMenu { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); pointer-events: none; z-index: 1000; display: none; }
+    #adContainerBottom { position: absolute; bottom: 1px; left: 50%; transform: translateX(-50%); z-index: 1000; text-align: center; display: none; pointer-events: none; }
+    #adContainerTop { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); z-index: 1000; display: none; pointer-events: none; }
+    #adContainerPillars { position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 1000; pointer-events: none; display: none; }
+    #bikebros-io_160x600 { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); width: 160px; height: 600px; z-index: 1001; }
+    #bikebros-io_160x600_2 { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); width: 160px; height: 600px; z-index: 1001; }
+    #videoAdOverlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0, 0, 0, 0.8); z-index: 2000; display: none; align-items: center; justify-content: center; }
+    #videoad { width: 960px; height: 540px; max-width: 100vw; background: #000; }
+  </style>
+
+  <script>
+    /* One-time cleanup of the removed PWA service worker (the Unity page's TemplateData/sw.js; its scope was
+       /TemplateData/, so it never controlled the page). Its registration and precache may still sit on returning
+       players' devices, and nothing else will ever expire them (the template's block, verbatim). */
+    if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
+      navigator.serviceWorker.getRegistrations()
+        .then(function (regs) { for (var i = 0; i < regs.length; i++) regs[i].unregister(); })
+        .catch(function () { });
+    }
+    if (window.caches && caches.keys) {
+      caches.keys()
+        .then(function (keys) {
+          for (var i = 0; i < keys.length; i++) {
+            var k = keys[i];
+            if (k.indexOf('unity-pwa') === 0 || k === 'unity-build' || k === 'static-assets' || k === 'pages') caches.delete(k);
+          }
+        })
+        .catch(function () { });
+    }
+  </script>
+<meta http-equiv="origin-trial" content="AlK2UR5SkAlj8jjdEc9p3F3xuFYlF6LYjAML3EOqw1g26eCwWPjdmecULvBH5MVPoqKYrOfPhYVL71xAXI1IBQoAAAB8eyJvcmlnaW4iOiJodHRwczovL2RvdWJsZWNsaWNrLm5ldDo0NDMiLCJmZWF0dXJlIjoiV2ViVmlld1hSZXF1ZXN0ZWRXaXRoRGVwcmVjYXRpb24iLCJleHBpcnkiOjE3NTgwNjcxOTksImlzU3ViZG9tYWluIjp0cnVlfQ=="><meta http-equiv="origin-trial" content="Amm8/NmvvQfhwCib6I7ZsmUxiSCfOxWxHayJwyU1r3gRIItzr7bNQid6O8ZYaE1GSQTa69WwhPC9flq/oYkRBwsAAACCeyJvcmlnaW4iOiJodHRwczovL2dvb2dsZXN5bmRpY2F0aW9uLmNvbTo0NDMiLCJmZWF0dXJlIjoiV2ViVmlld1hSZXF1ZXN0ZWRXaXRoRGVwcmVjYXRpb24iLCJleHBpcnkiOjE3NTgwNjcxOTksImlzU3ViZG9tYWluIjp0cnVlfQ=="><meta http-equiv="origin-trial" content="A9nrunKdU5m96PSN1XsSGr3qOP0lvPFUB2AiAylCDlN5DTl17uDFkpQuHj1AFtgWLxpLaiBZuhrtb2WOu7ofHwEAAACKeyJvcmlnaW4iOiJodHRwczovL2RvdWJsZWNsaWNrLm5ldDo0NDMiLCJmZWF0dXJlIjoiQUlQcm9tcHRBUElNdWx0aW1vZGFsSW5wdXQiLCJleHBpcnkiOjE3NzQzMTA0MDAsImlzU3ViZG9tYWluIjp0cnVlLCJpc1RoaXJkUGFydHkiOnRydWV9"><meta http-equiv="origin-trial" content="A93bovR+QVXNx2/38qDbmeYYf1wdte9EO37K9eMq3r+541qo0byhYU899BhPB7Cv9QqD7wIbR1B6OAc9kEfYCA4AAACQeyJvcmlnaW4iOiJodHRwczovL2dvb2dsZXN5bmRpY2F0aW9uLmNvbTo0NDMiLCJmZWF0dXJlIjoiQUlQcm9tcHRBUElNdWx0aW1vZGFsSW5wdXQiLCJleHBpcnkiOjE3NzQzMTA0MDAsImlzU3ViZG9tYWluIjp0cnVlLCJpc1RoaXJkUGFydHkiOnRydWV9"><meta http-equiv="origin-trial" content="A1S5fojrAunSDrFbD8OfGmFHdRFZymSM/1ss3G+NEttCLfHkXvlcF6LGLH8Mo5PakLO1sCASXU1/gQf6XGuTBgwAAACQeyJvcmlnaW4iOiJodHRwczovL2dvb2dsZXRhZ3NlcnZpY2VzLmNvbTo0NDMiLCJmZWF0dXJlIjoiQUlQcm9tcHRBUElNdWx0aW1vZGFsSW5wdXQiLCJleHBpcnkiOjE3NzQzMTA0MDAsImlzU3ViZG9tYWluIjp0cnVlLCJpc1RoaXJkUGFydHkiOnRydWV9"><script src="https://securepubads.g.doubleclick.net/pagead/managed/js/gpt/m202612010403/pubads_impl.js?cb=128850037" async="" fetchpriority="high"></script><link href="https://securepubads.g.doubleclick.net/pagead/managed/dict/m202612030101/gpt" rel="compression-dictionary"><script src="audio.js?v=0482918402cf"></script></head>
+
+<body>
+  <noscript>
+    <div
+      style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-family:Arial,Helvetica,sans-serif;font-size:20px;line-height:1.4;z-index:9999;text-align:center;padding:24px">
+      Enable JavaScript bro!
+    </div>
+  </noscript>
+
+  <!-- Game section (full height of viewport) -->
+  <div class="game-section" style="pointer-events: auto;">
+    <div id="stage"><canvas width="1140" height="600" tabindex="-1"></canvas></div>
+
+    <!-- The loading screen (page.js hides it at the first start's first frame, a load failure or an unsupported
+         browser). -->
+    <div id="loading-bar" style="display: none;">
+      <img src="TemplateData/kart_wheel.png" class="spinning-wheel" alt="Spinning bike wheel loading indicator">
+      <br>
+      <img src="TemplateData/loading4.png" alt="Loading game">
+      <br>
+      <img src="TemplateData/fbro.png" alt="Football Bros character icon">
+      <img src="TemplateData/bbbro.png" alt="Basket Bros character icon">
+      <img src="TemplateData/sbro.png" alt="Soccer Bros character icon">
+      <img src="TemplateData/wbro.png" alt="Wrestle Bros character icon">
+      <img src="TemplateData/kbro.png" alt="Kart Bros character icon">
+      <img src="TemplateData/bbro.png" alt="Baseball Bros character icon">
+      <img src="TemplateData/kartbro.png" alt="Kart Bros character icon">
+    </div>
+
+    <!-- Ad containers (the template's, same ids; bb_web::ads::slot names them). The worker's mask shows and hides them. -->
+    <div id="adContainerMainMenu" style="display: block;">
+      <div id="bikebros-io_300x250" class="ad-slot" style="width: 336px; height: 280px; visibility: visible; position: absolute; left: 50%; transform: translateX(calc(-100% - 320px)); overflow: hidden;">
+      <div id="300x250_1_desktop" data-bb-ad-unit="" data-auto-refresh-observer="1" data-google-query-id="CNblr_ntv5gDFQKYpAQd-Z0FVA"><div id="google_ads_iframe_/21743024831/bike_bros/300x250_1_desktop_0__container__" style="border: 0pt; display: inline-block; width: 300px; height: 375px;"><iframe frameborder="0" src="https://abdd58d1160d73fa4d2cf45b1e6e46fe.safeframe.googlesyndication.com/safeframe/1-0-46/html/container.html?n=1" id="google_ads_iframe_/21743024831/bike_bros/300x250_1_desktop_0" title="3rd party ad content" name="" scrolling="no" marginwidth="0" marginheight="0" width="300" height="375" data-is-safeframe="true" sandbox="allow-forms allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts allow-top-navigation-by-user-activation" allow="private-state-token-redemption" aria-label="Advertisement" tabindex="0" style="border: 0px; vertical-align: bottom;" data-google-container-id="9icyswu09lyp" data-load-complete="true"></iframe></div></div></div>
+      <div id="bikebros-io_300x250_2" class="ad-slot" style="width: 336px; height: 280px; visibility: visible; position: absolute; left: 50%; transform: translateX(calc(356px)); overflow: hidden;">
+      <div id="300x250_2_desktop" data-bb-ad-unit="" data-auto-refresh-observer="1" data-google-query-id="CNflr_ntv5gDFQKYpAQd-Z0FVA"><div id="google_ads_iframe_/21743024831/bike_bros/300x250_2_desktop_0__container__" style="border: 0pt; display: inline-block; width: 300px; height: 250px;"><iframe frameborder="0" src="https://abdd58d1160d73fa4d2cf45b1e6e46fe.safeframe.googlesyndication.com/safeframe/1-0-46/html/container.html?n=1" id="google_ads_iframe_/21743024831/bike_bros/300x250_2_desktop_0" title="3rd party ad content" name="" scrolling="no" marginwidth="0" marginheight="0" width="300" height="250" data-is-safeframe="true" sandbox="allow-forms allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts allow-top-navigation-by-user-activation" allow="private-state-token-redemption" aria-label="Advertisement" tabindex="0" style="border: 0px; vertical-align: bottom;" data-google-container-id="a0ew1xxn0u78" data-load-complete="true"></iframe></div></div></div>
+    </div>
+    <div id="adContainerTop">
+      <div id="bikebros-io_728x90" class="ad-slot"></div>
+    </div>
+
+    <div id="adContainerBottom">
+      <div id="bikebros-io_970x250" class="ad-slot"></div>
+    </div>
+
+    <!-- Pillar ads for character/track select screens -->
+    <div id="adContainerPillars">
+      <div id="bikebros-io_160x600" class="ad-slot"></div>
+      <div id="bikebros-io_160x600_2" class="ad-slot"></div>
+    </div>
+  </div>
+
+  <!-- Information section (scrolls below game) -->
+  <div class="info-section">
+    <!-- Main content container -->
+    <div class="container">
+      <h1>About Bike Bros</h1>
+      <p>Bike Bros is a wild downhill mountain bike racing game you can play free right in your browser. Bomb down
+        rocky trails, launch off massive jumps, and throw down trick combos as you race to the bottom. There are no
+        downloads required, just pure downhill chaos.</p>
+      <p>Race solo against the computer, or go head-to-head with up to 5 friends in local multiplayer. Hit boost points
+        to blast past the pack, grab powerups to gain an edge, and chain together 360s, flips, and other tricks to rack
+        up style points while you race. Master the trick combo system to link moves together and pull off runs that look
+        as good as they score.</p>
+      <p>Customize your ride with a huge selection of bros, bikes, and helmets, then take on all of the different
+        tracks, from mellow trails to gnarly, jump-packed descents that'll test your reflexes all the way to the finish
+        line.</p>
+
+      <h2>Controls</h2>
+      <ul>
+        <li><strong>Move:</strong> Arrow keys or WASD</li>
+        <li><strong>Air Tricks:</strong> (hold) Space + Arrow keys or WASD</li>
+        <li><strong>Wheelie:</strong> Down (hold to wheelie and charge)</li>
+        <li><strong>Boost:</strong> Space</li>
+        <li><strong>Brake:</strong> Shift</li>
+      </ul>
+
+      <div class="changelog">
+        <h2>Last Changelog Update (12/01/2026) v1.20</h2>
+        <p>⚡ Way Faster Loading: jump into a race in seconds! </p>
+        <p>🚵 Smoother, Snappier Rides with less lag! </p>
+        <p>🐛 Tons of Bugs Squashed for fewer crashes and glitches! </p>
+      </div>
+
+      <div class="faq">
+        <h2>FAQ</h2>
+        <div class="faq-item">
+          <h3>Why isn't the game loading?</h3>
+          <p>Check your internet connection first and make sure our site isn't being blocked by your network. Ad
+            blockers and browser extensions can also cause loading issues so try disabling them and refreshing the
+            page.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How do I play?</h3>
+          <p>Steer with the arrow keys or WASD. On the ground, hold Down to wheelie to charge up, then hold Space to
+            boost, and Shift brakes. In the air, the steering keys throw flips and spins - hold Space
+            while you steer mid-air for cooler tricks! just be sure to let go before you land. Race to the bottom first, or land the biggest
+            trick combos in Trick Mode, to come out on top.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Can I play with friends?</h3>
+          <p>Yes! Bike Bros supports local multiplayer for up to 6 racers total (you and up to 5 friends), so you can go
+            head-to-head on the same track.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Which browser should I use?</h3>
+          <p>Chrome is the only browser we guarantee will run Bike Bros perfectly. Firefox and Safari have both been
+            tested and generally work fine too, though they aren't officially guaranteed.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Are there more Bros games?</h3>
+          <p>Definitely. Check out the rest of the Bros lineup: Football Bros, Baseball Bros and Basket Bros!</p>
+        </div>
+      </div>
+
+      <div class="social">
+        <p>To keep up to date, sign up for our email newsletter <a href="https://bluewizard.com/subscribe-to-bwd/">right
+            here!</a></p>
+
+        <p>Follow us on social media to stay updated with the latest news and features!</p>
+      </div>
+    </div>
+
+    <!-- Social links -->
+    <div class="social-links">
+      <a href="https://discord.com/invite/bluewizard"><img src="https://zuckvmusk.com/img/discord.png" alt="Discord"></a>
+      <a href="https://www.facebook.com/bluewizarddigital"><img src="https://zuckvmusk.com/img/facebook.png" alt="Facebook"></a>
+      <a href="https://www.tiktok.com/@bluewizarddigital"><img src="https://zuckvmusk.com/img/tiktok.png" alt="TikTok"></a>
+      <a href="https://twitter.com/bluewizardgames"><img src="https://zuckvmusk.com/img/twitter.png" alt="Twitter"></a>
+      <a href="https://www.instagram.com/bluewizardgames/"><img src="https://zuckvmusk.com/img/instagram.png" alt="Instagram"></a>
+      <a href="https://www.youtube.com/bluewizarddigital"><img src="https://zuckvmusk.com/img/youtube.png" alt="Youtube"></a>
+      <a href="mailto:info@bluewizard.com"><img src="https://zuckvmusk.com/img/email.png" alt="Email"></a>
+    </div>
+  </div>
+
+  <!-- Video ad overlay -->
+  <div id="videoAdOverlay"><div id="videoad"></div></div>
+
+  <div id="status" style="display: none;">mode: worker | frames: 5270 | running</div>
+
+  <script src="TemplateData/pleaserotate.min.js"></script><div id="pleaserotate-backdrop" style="display: none;"><div id="pleaserotate-container"><svg xmlns:xlink="http://www.w3.org/1999/xlink" id="pleaserotate-graphic" viewBox="0 0 250 250"><g id="pleaserotate-graphic-path"><path d="M190.5,221.3c0,8.3-6.8,15-15,15H80.2c-8.3,0-15-6.8-15-15V28.7c0-8.3,6.8-15,15-15h95.3c8.3,0,15,6.8,15,15V221.3zM74.4,33.5l-0.1,139.2c0,8.3,0,17.9,0,21.5c0,3.6,0,6.9,0,7.3c0,0.5,0.2,0.8,0.4,0.8s7.2,0,15.4,0h75.6c8.3,0,15.1,0,15.2,0s0.2-6.8,0.2-15V33.5c0-2.6-1-5-2.6-6.5c-1.3-1.3-3-2.1-4.9-2.1H81.9c-2.7,0-5,1.6-6.3,4C74.9,30.2,74.4,31.8,74.4,33.5zM127.7,207c-5.4,0-9.8,5.1-9.8,11.3s4.4,11.3,9.8,11.3s9.8-5.1,9.8-11.3S133.2,207,127.7,207z"></path></g></svg><div id="pleaserotate-message">Please Rotate Your Device<small>(or click to continue)</small></div></div></div>
+  <script>
+    // The template's scroll helper: the wheel scrolls the page (to the info section) even over the game. A wheel
+    // notch makes the game box transparent to the pointer for 500 ms, so the next notches reach the page; moving the
+    // mouse gives the game its pointer back.
+    document.addEventListener('wheel', onScroll, false);
+    document.addEventListener('mousemove', onMouse, false);
+
+    function onMouse() {
+      var gameSection = document.querySelector('.game-section');
+      if (gameSection) gameSection.style['pointer-events'] = 'auto';
+    }
+
+    function onScroll() {
+      var gameSection = document.querySelector('.game-section');
+      if (gameSection) {
+        gameSection.style['pointer-events'] = 'none';
+        // Re-enable pointer events after a short delay to allow for smooth scrolling
+        setTimeout(function () { gameSection.style['pointer-events'] = 'auto'; }, 500);
+      }
+    }
+  </script>
+  <script src="page.js"></script>
+  <script>
+    // page.js checks the browser floor (wasm SIMD, WebGL2) and says so on the page. An engine too old to even parse it
+    // leaves no `__bb`: the same plain message (ES5 here on purpose).
+    if (!window.__bb) {
+      var bbLoading = document.getElementById('loading-bar');
+      if (bbLoading) bbLoading.style.display = 'none';
+      var bbMsg = document.createElement('div');
+      bbMsg.id = 'unsupported';
+      bbMsg.style.cssText = 'position:fixed;top:0;left:0;right:0;bottom:0;padding:24px;text-align:center;font:18px/1.5 sans-serif;color:#eee;background:#111;z-index:3000';
+      bbMsg.appendChild(document.createTextNode('Bike Bros cannot run in this browser. It needs Chrome or Edge 96+, Firefox 105+ or Safari 16.4+ with WebGL 2. Please update your browser or try another one.'));
+      document.body.appendChild(bbMsg);
+    }
+  </script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon="{&quot;version&quot;:&quot;2024.11.0&quot;,&quot;token&quot;:&quot;ba9ac030f3b541469626ba9516f19ab4&quot;,&quot;r&quot;:1,&quot;spa&quot;:2}" crossorigin="anonymous"></script>
+
+
+
+<iframe marginwidth="0" marginheight="0" scrolling="no" frameborder="0" id="1c64b0b5c856f28" width="0" height="0" src="about:blank" name="__pb_locator__" style="display: none; height: 0px; width: 0px; border: 0px;"></iframe><g0-textarea-recorder-host id="g0-textarea-recorder"></g0-textarea-recorder-host><input type="text" maxlength="400" autocomplete="off" spellcheck="false" autocapitalize="words" autocorrect="off" enterkeyhint="done" aria-label="Your name" style="position: fixed; left: 473.784px; top: 544.2px; width: 192.432px; height: 31.5px; margin: 0px; padding: 0px; border: 0px; outline: none; font: 16px monospace; color: transparent; background: transparent; caret-color: transparent; opacity: 0; pointer-events: none; z-index: 6;"><iframe src="https://www.google.com/recaptcha/api2/aframe" width="0" height="0" style="display: none;"></iframe></body><iframe id="goog_plcm_frame" src="https://cm.g.doubleclick.net/partnerpixels?gdpr=0&amp;url=https%3A%2F%2Fbikebros.io%2F" style="display: none;"></iframe><iframe sandbox="allow-scripts allow-same-origin" id="25e37ff2682f9028" frameborder="0" allowtransparency="true" marginheight="0" marginwidth="0" width="0" hspace="0" vspace="0" height="0" style="height:0px;width:0px;display:none;" scrolling="no" src="https://sync.omni-dex.io/api/user/html/6810d0c7f163277130f3d7a9?pbs=true&amp;gdpr=0&amp;gdpr_consent=&amp;us_privacy=&amp;redirect=https%3A%2F%2Fprebid-eu-sfo2.setupad.net%2Fsetuid%3Fbidder%3Domnidex%26gdpr%3D0%26gdpr_consent%3D%26gpp%3D%26gpp_sid%3D%26f%3Db%26uid%3D%24%7BuserId%7D&amp;gpp=&amp;gpp_sid=">
+    </iframe><iframe sandbox="allow-scripts allow-same-origin" id="27e6a70a297c5f8" frameborder="0" allowtransparency="true" marginheight="0" marginwidth="0" width="0" hspace="0" vspace="0" height="0" style="height:0px;width:0px;display:none;" scrolling="no" src="https://public.servenobid.com/sync.html?tek=pbs&amp;ver=1&amp;gdpr=0&amp;gdpr_consent=&amp;us_privacy=&amp;redirect=https%3A%2F%2Fprebid-eu-sfo2.setupad.net%2Fsetuid%3Fbidder%3Dnobid%26gdpr%3D0%26gdpr_consent%3D%26gpp%3D%26gpp_sid%3D%26f%3Db%26uid%3D%24UID">
+    </iframe><iframe sandbox="allow-scripts allow-same-origin" id="2898a2174f6d3aa8" frameborder="0" allowtransparency="true" marginheight="0" marginwidth="0" width="0" hspace="0" vspace="0" height="0" style="height:0px;width:0px;display:none;" scrolling="no" src="https://ssp-sync.criteo.com/user-sync/iframe?gdprapplies=0&amp;gdpr=&amp;ccpa=&amp;gpp=&amp;gpp_sid=&amp;redir=https%3A%2F%2Fprebid-eu-sfo2.setupad.net%2Fsetuid%3Fbidder%3Dcriteo%26gdpr%3D0%26gdpr_consent%3D%26gpp%3D%26gpp_sid%3D%26f%3Db%26uid%3D%24%7BCRITEO_USER_ID%7D&amp;profile=230">
+    </iframe><iframe sandbox="allow-scripts allow-same-origin" id="29c22633074ad2c" frameborder="0" allowtransparency="true" marginheight="0" marginwidth="0" width="0" hspace="0" vspace="0" height="0" style="height:0px;width:0px;display:none;" scrolling="no" src="https://prebid.a-mo.net/isyn?gdpr=0&amp;gdpr_consent=&amp;us_privacy=&amp;gpp=&amp;gpp_sid=&amp;s=pbs&amp;cb=https%3A%2F%2Fprebid-eu-sfo2.setupad.net%2Fsetuid%3Fbidder%3Damx%26gdpr%3D0%26gdpr_consent%3D%26gpp%3D%26gpp_sid%3D%26f%3Db%26uid%3D%24UID">
+    </iframe><iframe sandbox="allow-scripts allow-same-origin" id="30013d1ff31e4ba" frameborder="0" allowtransparency="true" marginheight="0" marginwidth="0" width="0" hspace="0" vspace="0" height="0" style="height:0px;width:0px;display:none;" scrolling="no" src="https://ms-cookie-sync.presage.io/user-sync.html?gdpr=0&amp;gdpr_consent=&amp;us_privacy=&amp;redirect=https%3A%2F%2Fprebid-eu-sfo2.setupad.net%2Fsetuid%3Fbidder%3Dogury%26gdpr%3D0%26gdpr_consent%3D%26gpp%3D%26gpp_sid%3D%26f%3Db%26uid%3D%7B%7BOGURY_UID%7D%7D&amp;gpp=&amp;gpp_sid=&amp;source=prebids2s">
+    </iframe><iframe sandbox="allow-scripts allow-same-origin" id="31c2777364f8e848" frameborder="0" allowtransparency="true" marginheight="0" marginwidth="0" width="0" hspace="0" vspace="0" height="0" style="height:0px;width:0px;display:none;" scrolling="no" src="https://u-REGION.4dex.io/pbserver/usync.html?gdpr=0&amp;gdpr_consent=&amp;us_privacy=&amp;gpp=&amp;gpp_sid=&amp;r=https%3A%2F%2Fprebid-eu-sfo2.setupad.net%2Fsetuid%3Fbidder%3Dadagio%26gdpr%3D0%26gdpr_consent%3D%26gpp%3D%26gpp_sid%3D%26f%3Db%26uid%3D%7BUID%7D">
+    </iframe><iframe sandbox="allow-scripts allow-same-origin" id="32c8abb6fe8ce96" frameborder="0" allowtransparency="true" marginheight="0" marginwidth="0" width="0" hspace="0" vspace="0" height="0" style="height:0px;width:0px;display:none;" scrolling="no" src="https://sync.cootlogix.com/api/user/html/pbs_sync?gdpr=0&amp;gdpr_consent=&amp;us_privacy=&amp;redirect=https%3A%2F%2Fprebid-eu-sfo2.setupad.net%2Fsetuid%3Fbidder%3Dvidazoo%26gdpr%3D0%26gdpr_consent%3D%26gpp%3D%26gpp_sid%3D%26f%3Db%26uid%3D%24%7BuserId%7D&amp;gpp=&amp;gpp_sid=">
+    </iframe><iframe sandbox="allow-scripts allow-same-origin" id="33d4b6e59c815038" frameborder="0" allowtransparency="true" marginheight="0" marginwidth="0" width="0" hspace="0" vspace="0" height="0" style="height:0px;width:0px;display:none;" scrolling="no" src="https://onetag-sys.com/usync/?redir=https%3A%2F%2Fprebid-eu-sfo2.setupad.net%2Fsetuid%3Fbidder%3Donetag%26gdpr%3D0%26gdpr_consent%3D%26gpp%3D%26gpp_sid%3D%26f%3Db%26uid%3D%24%7BUSER_TOKEN%7D&amp;gdpr=0&amp;gdpr_consent=&amp;us_privacy=">
+    </iframe></html>
